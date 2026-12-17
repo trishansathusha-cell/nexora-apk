@@ -1,0 +1,927 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>NEXORA — Sri Lanka's Ultimate Super App</title>
+<style>
+  :root {
+    --bg: #050507;
+    --card: #101016;
+    --card-2: #161620;
+    --border: rgba(255,255,255,0.09);
+    --red: #ff1e38;
+    --red-glow: rgba(255,30,56,0.42);
+    --text: #f5f6fa;
+    --muted: #9aa0b2;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    background: #020204;
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans Sinhala", "Noto Sans Tamil", sans-serif;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+  }
+
+  .app-shell {
+    width: 100%;
+    max-width: 460px;
+    min-height: 100vh;
+    background: radial-gradient(circle at 50% 0%, rgba(255,30,56,0.14), transparent 45%), var(--bg);
+    padding: 14px 14px 96px;
+    position: relative;
+  }
+
+  /* Top Bar */
+  .topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 14px;
+    gap: 8px;
+  }
+
+  .icon-btn {
+    width: 38px;
+    height: 38px;
+    border-radius: 12px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    color: var(--text);
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+    position: relative;
+    font-size: 17px;
+  }
+
+  .badge-dot {
+    position: absolute;
+    top: -4px;
+    right: -4px;
+    background: var(--red);
+    color: #fff;
+    font-size: 10px;
+    font-weight: 700;
+    min-width: 17px;
+    height: 17px;
+    border-radius: 99px;
+    display: grid;
+    place-items: center;
+    padding: 0 4px;
+  }
+
+  .brand-center {
+    text-align: center;
+    flex: 1;
+  }
+
+  .brand-wordmark {
+    font-size: 21px;
+    font-weight: 900;
+    letter-spacing: 1.5px;
+    line-height: 1.05;
+  }
+
+  .brand-wordmark span.x {
+    color: var(--red);
+    text-shadow: 0 0 12px var(--red-glow);
+  }
+
+  .brand-sub {
+    font-size: 10px;
+    color: var(--muted);
+    letter-spacing: 0.2px;
+  }
+
+  .lang-switch {
+    display: flex;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 2px;
+    gap: 2px;
+  }
+
+  .lang-btn {
+    border: none;
+    background: transparent;
+    color: var(--muted);
+    font-size: 11px;
+    font-weight: 700;
+    padding: 5px 6px;
+    border-radius: 8px;
+    cursor: pointer;
+  }
+
+  .lang-btn.active {
+    background: var(--red);
+    color: #fff;
+  }
+
+  /* Hero Banner */
+  .hero-banner {
+    border-radius: 18px;
+    padding: 15px;
+    background:
+      linear-gradient(110deg, rgba(12,18,36,0.92) 25%, rgba(255,30,56,0.22) 70%, rgba(10,35,28,0.88) 100%),
+      linear-gradient(135deg, #1b3b78, #0d1629);
+    border: 1px solid rgba(255,255,255,0.14);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 12px;
+    box-shadow: 0 10px 28px rgba(0,0,0,0.45);
+  }
+
+  .hero-left {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+  }
+
+  .avatar-ring {
+    width: 54px;
+    height: 54px;
+    border-radius: 50%;
+    padding: 2px;
+    background: linear-gradient(135deg, #38bdf8, var(--red), #facc15);
+    flex-shrink: 0;
+  }
+
+  .avatar-inner {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    background: #181a24;
+    display: grid;
+    place-items: center;
+    font-weight: 800;
+    font-size: 16px;
+    color: #fff;
+  }
+
+  .hero-hello {
+    font-size: 11px;
+    color: #dbeafe;
+    opacity: 0.9;
+  }
+
+  .hero-title {
+    font-size: 18px;
+    font-weight: 800;
+    margin: 1px 0;
+  }
+
+  .hero-desc {
+    font-size: 11px;
+    color: #e2e8f0;
+    opacity: 0.88;
+  }
+
+  .lk-badge {
+    background: rgba(0,0,0,0.45);
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 10px;
+    padding: 6px 8px;
+    font-size: 11px;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+
+  /* Search Bar */
+  .search-box {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 8px 8px 8px 14px;
+    margin-bottom: 14px;
+  }
+
+  .search-box input {
+    flex: 1;
+    background: transparent;
+    border: none;
+    outline: none;
+    color: var(--text);
+    font-size: 13px;
+  }
+
+  .search-box input::placeholder {
+    color: var(--muted);
+  }
+
+  .mic-btn {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    border: none;
+    background: var(--red);
+    color: #fff;
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+    box-shadow: 0 0 14px var(--red-glow);
+  }
+
+  /* 12-Tile Grid */
+  .grid-12 {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+
+  .service-tile {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 13px 8px;
+    text-align: center;
+    cursor: pointer;
+    transition: transform 0.14s ease, border-color 0.14s ease, box-shadow 0.14s ease;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .service-tile::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: var(--tile-tint, rgba(255,255,255,0.03));
+    pointer-events: none;
+  }
+
+  .service-tile:active {
+    transform: scale(0.97);
+    border-color: rgba(255,30,56,0.55);
+    box-shadow: 0 0 16px rgba(255,30,56,0.2);
+  }
+
+  .tile-icon {
+    font-size: 24px;
+    margin-bottom: 6px;
+    display: block;
+  }
+
+  .tile-name {
+    font-size: 12.5px;
+    font-weight: 700;
+    line-height: 1.25;
+  }
+
+  .tile-sub {
+    font-size: 10px;
+    color: var(--muted);
+    margin-top: 2px;
+    line-height: 1.2;
+  }
+
+  /* Premium Experience Card */
+  .premium-card {
+    background: linear-gradient(95deg, #1b1509, #2b1a0a, #17120c);
+    border: 1px solid rgba(250, 204, 21, 0.35);
+    border-radius: 16px;
+    padding: 12px 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    cursor: pointer;
+    margin-bottom: 12px;
+  }
+
+  .premium-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .crown-circle {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: rgba(250, 204, 21, 0.16);
+    border: 1px solid rgba(250, 204, 21, 0.45);
+    display: grid;
+    place-items: center;
+    font-size: 16px;
+  }
+
+  .premium-title {
+    font-size: 13px;
+    font-weight: 800;
+    color: #fde047;
+  }
+
+  .premium-sub {
+    font-size: 11px;
+    color: #e5e7eb;
+  }
+
+  .arrow-circle {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: #f59e0b;
+    color: #09090b;
+    font-weight: 900;
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+  }
+
+  /* Secondary Views */
+  .view-panel {
+    display: none;
+  }
+
+  .view-panel.active {
+    display: block;
+  }
+
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 14px;
+    margin-bottom: 12px;
+  }
+
+  .card h3 {
+    font-size: 14px;
+    margin-bottom: 8px;
+  }
+
+  .muted {
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.45;
+  }
+
+  .pill-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 8px;
+  }
+
+  .pill {
+    font-size: 11px;
+    padding: 5px 9px;
+    border-radius: 99px;
+    background: var(--card-2);
+    border: 1px solid var(--border);
+    color: var(--text);
+  }
+
+  .msg-item {
+    padding: 10px;
+    border-radius: 12px;
+    background: var(--card-2);
+    border: 1px solid var(--border);
+    margin-bottom: 8px;
+  }
+
+  .msg-head {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    font-weight: 700;
+    margin-bottom: 3px;
+  }
+
+  /* Bottom Navigation */
+  .bottom-nav {
+    position: fixed;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100%;
+    max-width: 460px;
+    background: rgba(10, 10, 15, 0.94);
+    backdrop-filter: blur(14px);
+    border-top: 1px solid var(--border);
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    align-items: center;
+    padding: 6px 6px 10px;
+    z-index: 30;
+  }
+
+  .nav-item {
+    background: transparent;
+    border: none;
+    color: var(--muted);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+    font-size: 10.5px;
+    font-weight: 600;
+    cursor: pointer;
+    position: relative;
+  }
+
+  .nav-item.active {
+    color: var(--red);
+  }
+
+  .nav-icon {
+    font-size: 18px;
+  }
+
+  .center-n-wrap {
+    display: flex;
+    justify-content: center;
+    margin-top: -22px;
+  }
+
+  .center-n-btn {
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 30% 30%, #ff3b52, #9e091b);
+    border: 2px solid rgba(255, 90, 110, 0.8);
+    color: #fff;
+    font-size: 24px;
+    font-weight: 900;
+    font-style: italic;
+    cursor: pointer;
+    box-shadow: 0 0 22px var(--red-glow);
+    display: grid;
+    place-items: center;
+  }
+
+  /* Drawer & Modal */
+  .overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.72);
+    backdrop-filter: blur(5px);
+    display: none;
+    justify-content: center;
+    align-items: flex-end;
+    z-index: 50;
+  }
+
+  .overlay.open {
+    display: flex;
+  }
+
+  .sheet {
+    width: 100%;
+    max-width: 460px;
+    max-height: 85vh;
+    overflow-y: auto;
+    background: #111118;
+    border: 1px solid rgba(255,30,56,0.35);
+    border-radius: 22px 22px 0 0;
+    padding: 18px 16px 26px;
+  }
+
+  .sheet-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+  }
+
+  .close-btn {
+    background: var(--card-2);
+    border: 1px solid var(--border);
+    color: var(--text);
+    border-radius: 10px;
+    padding: 6px 10px;
+    font-size: 12px;
+    cursor: pointer;
+  }
+
+  .action-btn {
+    width: 100%;
+    margin-top: 12px;
+    padding: 11px;
+    border-radius: 12px;
+    border: none;
+    background: var(--red);
+    color: #fff;
+    font-weight: 700;
+    font-size: 13px;
+    cursor: pointer;
+  }
+
+  .toast {
+    position: fixed;
+    top: 16px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #181824;
+    border: 1px solid var(--red);
+    color: #fff;
+    padding: 8px 14px;
+    border-radius: 99px;
+    font-size: 12px;
+    z-index: 80;
+    display: none;
+  }
+
+  .toast.show {
+    display: block;
+  }
+</style>
+</head>
+<body>
+<div class="toast" id="toast"></div>
+
+<div class="app-shell">
+  <!-- Top Bar -->
+  <header class="topbar">
+    <button class="icon-btn" id="openVisionBtn" aria-label="Vision & Roadmap">☰</button>
+
+    <div class="brand-center">
+      <div class="brand-wordmark">NE<span class="x">X</span>ORA</div>
+      <div class="brand-sub" id="tagline">Everything You Need. One Place.</div>
+    </div>
+
+    <div style="display:flex; align-items:center; gap:7px;">
+      <div class="lang-switch" role="group" aria-label="Language selector">
+        <button class="lang-btn" data-lang="si">සිං</button>
+        <button class="lang-btn" data-lang="ta">த</button>
+        <button class="lang-btn active" data-lang="en">EN</button>
+      </div>
+      <button class="icon-btn" id="notifBtn" aria-label="Notifications">
+        🔔
+        <span class="badge-dot" id="notifCount">3</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- HOME TAB -->
+  <section class="view-panel active" id="view-home">
+    <div class="hero-banner">
+      <div class="hero-left">
+        <div class="avatar-ring">
+          <div class="avatar-inner">NX</div>
+        </div>
+        <div>
+          <div class="hero-hello" id="heroHello">Hello, Welcome Back! 👋</div>
+          <div class="hero-title" id="heroGreet">Good Morning!</div>
+          <div class="hero-desc" id="heroDesc">Let's make your day better with NEXORA.</div>
+        </div>
+      </div>
+      <div class="lk-badge">🇱🇰 LK</div>
+    </div>
+
+    <div class="search-box">
+      <span>🔍</span>
+      <input type="text" id="searchInput" placeholder="Search anything...">
+      <button class="mic-btn" id="voiceBtn" title="Voice / AI Prompt">🎤</button>
+    </div>
+
+    <div class="grid-12" id="serviceGrid"></div>
+
+    <div class="premium-card" id="premiumCard">
+      <div class="premium-left">
+        <div class="crown-circle">👑</div>
+        <div>
+          <div class="premium-title" id="premTitle">Premium Experience</div>
+          <div class="premium-sub" id="premSub">Fast • Secure • For You</div>
+        </div>
+      </div>
+      <div class="arrow-circle">→</div>
+    </div>
+  </section>
+
+  <!-- SERVICES TAB -->
+  <section class="view-panel" id="view-services">
+    <div class="card">
+      <h3 id="srvTabTitle">All Super App Modules (12)</h3>
+      <p class="muted" id="srvTabDesc">Tap any module below to open quick actions, Sri Lanka local workflows, and service details.</p>
+    </div>
+    <div id="servicesFullList"></div>
+  </section>
+
+  <!-- MESSAGES TAB -->
+  <section class="view-panel" id="view-messages">
+    <div class="card">
+      <h3 id="msgTabTitle">Messages & Alerts</h3>
+      <p class="muted" id="msgTabDesc">Service updates, delivery & booking alerts, and AI assistant threads.</p>
+    </div>
+    <div class="msg-item">
+      <div class="msg-head"><span>NEXORA AI Assistant</span><span>Just now</span></div>
+      <p class="muted">ආයුබෝවන්! සිංහල, දෙමළ හෝ ඉංග්‍රීසි භාෂාවෙන් ඕනෑම සේවාවක් ගැන මගෙන් අහන්න.</p>
+    </div>
+    <div class="msg-item">
+      <div class="msg-head"><span>NEXORA Payments</span><span>12m ago</span></div>
+      <p class="muted">Bill payments, QR transfers, and digital wallet sandbox ready for testing.</p>
+    </div>
+    <div class="msg-item">
+      <div class="msg-head"><span>NEXORA Transport</span><span>1h ago</span></div>
+      <p class="muted">Tuk, taxi, and intercity vehicle hire module active in Sri Lanka mode.</p>
+    </div>
+  </section>
+
+  <!-- PROFILE TAB -->
+  <section class="view-panel" id="view-profile">
+    <div class="card">
+      <h3>NEXORA User — Sri Lanka</h3>
+      <p class="muted">Android First • Sinhala / Tamil / English • Fast & Secure Architecture</p>
+      <div class="pill-row">
+        <span class="pill">Build: v1.0.0-alpha</span>
+        <span class="pill">Region: Sri Lanka 🇱🇰</span>
+        <span class="pill" id="activeLangPill">Lang: EN</span>
+      </div>
+      <button class="action-btn" id="openVisionFromProfile">View Vision & Roadmap</button>
+    </div>
+  </section>
+
+  <!-- Bottom Navigation -->
+  <nav class="bottom-nav">
+    <button class="nav-item active" data-tab="home">
+      <span class="nav-icon">🏠</span>
+      <span class="nav-label" data-i18n="home">Home</span>
+    </button>
+    <button class="nav-item" data-tab="services">
+      <span class="nav-icon">⊞</span>
+      <span class="nav-label" data-i18n="services">Services</span>
+    </button>
+    <div class="center-n-wrap">
+      <button class="center-n-btn" id="centerNBtn" title="NEXORA Hub & Vision">N</button>
+    </div>
+    <button class="nav-item" data-tab="messages">
+      <span class="nav-icon" style="position:relative;">
+        💬
+        <span class="badge-dot" style="top:-5px; right:-9px;">3</span>
+      </span>
+      <span class="nav-label" data-i18n="messages">Messages</span>
+    </button>
+    <button class="nav-item" data-tab="profile">
+      <span class="nav-icon">👤</span>
+      <span class="nav-label" data-i18n="profile">Profile</span>
+    </button>
+  </nav>
+</div>
+
+<!-- Bottom Sheet / Modal -->
+<div class="overlay" id="sheetOverlay">
+  <div class="sheet" id="sheetContent"></div>
+</div>
+
+<script>
+  const i18n = {
+    en: {
+      tagline: "Everything You Need. One Place.",
+      hello: "Hello, Welcome Back! 👋",
+      greet: "Good Morning!",
+      desc: "Let's make your day better with NEXORA.",
+      search: "Search anything...",
+      premTitle: "Premium Experience",
+      premSub: "Fast • Secure • For You",
+      home: "Home",
+      services: "Services",
+      messages: "Messages",
+      profile: "Profile",
+      srvTabTitle: "All Super App Modules (12)",
+      srvTabDesc: "Tap any module below to open quick actions and Sri Lanka service workflows."
+    },
+    si: {
+      tagline: "ඔබට අවශ්‍ය සියල්ල එකම තැනකින්.",
+      hello: "ආයුබෝවන්, නැවතත් සාදරයෙන් පිළිගනිමු! 👋",
+      greet: "සුභ උදෑසනක්!",
+      desc: "NEXORA සමඟ ඔබේ දවස තවත් පහසු කරගමු.",
+      search: "ඕනෑම දෙයක් සොයන්න...",
+      premTitle: "සුපිරි සේවා අත්දැකීම",
+      premSub: "වේගවත් • ආරක්ෂිත • ඔබ වෙනුවෙන්",
+      home: "මුල් පිටුව",
+      services: "සේවා",
+      messages: "පණිවිඩ",
+      profile: "ගිණුම",
+      srvTabTitle: "Super App සේවා මොඩියුල (12)",
+      srvTabDesc: "ශ්‍රී ලංකාවට ගැළපෙන සේවා විස්තර සහ ක්‍රියාකාරකම් බැලීමට ඕනෑම එකක් ඔබන්න."
+    },
+    ta: {
+      tagline: "உங்களுக்கு தேவையான அனைத்தும் ஒரே இடத்தில்.",
+      hello: "வணக்கம், மீண்டும் வருக! 👋",
+      greet: "காலை வணக்கம்!",
+      desc: "NEXORA மூலம் உங்கள் நாளை சிறப்பாக்குவோம்.",
+      search: "எதையும் தேடுங்கள்...",
+      premTitle: "பிரீமியம் அனுபவம்",
+      premSub: "வேகமானது • பாதுகாப்பானது • உங்களுக்காக",
+      home: "முகப்பு",
+      services: "சேவைகள்",
+      messages: "செய்திகள்",
+      profile: "சுயவிவரம்",
+      srvTabTitle: "சூப்பர் ஆப் சேவைகள் (12)",
+      srvTabDesc: "இலங்கை சேவை விவரங்கள் மற்றும் விரைவு செயல்களுக்கு ஏதேனும் ஒன்றைத் தொடவும்."
+    }
+  };
+
+  const modules = [
+    { id: "shopping", icon: "🛍️", en: "Shopping", si: "සාප්පු සවාරි", ta: "ஷாப்பிங்", subEn: "Shop Smart", subSi: "Online shopping, sellers", detail: "Online shopping, local sellers, and fast islandwide delivery." },
+    { id: "food", icon: "🍴", en: "Food", si: "කෑම ඇණවුම්", ta: "உணவு", subEn: "Order Delicious", subSi: "Food ordering, restaurants", detail: "Food ordering from local restaurants, cafes, and home kitchens." },
+    { id: "transport", icon: "🚕", en: "Transport", si: "ප්‍රවාහනය", ta: "போக்குவரத்து", subEn: "Ride Easy", subSi: "Taxi, tuk, vehicle hire", detail: "Taxi, tuk-tuk rides, and vehicle hire across Sri Lanka." },
+    { id: "payments", icon: "💳", en: "Payments", si: "ගෙවීම්", ta: "பணம் செலுத்தல்", subEn: "Pay Safely", subSi: "Digital payments, bill payments", detail: "Digital payments, utility bill payments, and wallet tools." },
+    { id: "education", icon: "🎓", en: "Education", si: "අධ්‍යාපනය", ta: "கல்வி", subEn: "Learn More", subSi: "Courses, online learning", detail: "Courses, exams prep, and online learning in Sinhala, Tamil & English." },
+    { id: "jobs", icon: "💼", en: "Jobs", si: "රැකියා", ta: "வேலைகள்", subEn: "Find Your Job", subSi: "Job search, recruitment", detail: "Job search, skills matching, and recruitment listings." },
+    { id: "health", icon: "❤️‍🩹", en: "Health", si: "සෞඛ්‍යය", ta: "சுகம்", subEn: "Stay Healthy", subSi: "Doctor appointments, pharmacy", detail: "Doctor appointments, clinic info, and pharmacy services." },
+    { id: "properties", icon: "🏠", en: "Properties", si: "නිවාස හා ඉඩම්", ta: "சொத்துக்கள்", subEn: "Find Your Home", subSi: "Rent, property buying, services", detail: "Rentals, property buying/selling, and home maintenance services." },
+    { id: "travel", icon: "✈️", en: "Travel", si: "සංචාර", ta: "பயணம்", subEn: "Explore Sri Lanka", subSi: "Hotels, tickets, tourism", detail: "Hotels, tickets, and tourism guides across Sri Lanka." },
+    { id: "gov", icon: "🏛️", en: "Gov Services", si: "රාජ්‍ය සේවා", ta: "அரச சேவைகள்", subEn: "Access Services", subSi: "රාජ්‍ය සේවා තොරතුරු හා සම්බන්ධතා", detail: "රාජ්‍ය සේවා තොරතුරු හා සම්බන්ධතා — Public service guides & portals." },
+    { id: "ai", icon: "🤖", en: "AI Assistant", si: "AI සහායක", ta: "AI உதவியாளர்", subEn: "Ask Anything", subSi: "සිංහලෙන් ප්‍රශ්න අසා උදව් ලබාගැනීම", detail: "සිංහලෙන් ප්‍රශ්න අසා උදව් ලබාගැනීම — Multilingual smart assistant." },
+    { id: "more", icon: "⊞", en: "More", si: "තවත් සේවා", ta: "மேலும்", subEn: "& More...", subSi: "Additional tools & hubs", detail: "Community hubs, utilities, and upcoming NEXORA modules." }
+  ];
+
+  let currentLang = "en";
+  let filterQuery = "";
+
+  const toastEl = document.getElementById("toast");
+  function showToast(msg) {
+    toastEl.textContent = msg;
+    toastEl.classList.add("show");
+    clearTimeout(window._toastTimer);
+    window._toastTimer = setTimeout(() => toastEl.classList.remove("show"), 2200);
+  }
+
+  function renderGrid() {
+    const grid = document.getElementById("serviceGrid");
+    const fullList = document.getElementById("servicesFullList");
+    const q = filterQuery.trim().toLowerCase();
+
+    const filtered = modules.filter(m =>
+      m.en.toLowerCase().includes(q) ||
+      m.si.toLowerCase().includes(q) ||
+      m.ta.toLowerCase().includes(q) ||
+      m.subEn.toLowerCase().includes(q) ||
+      m.subSi.toLowerCase().includes(q)
+    );
+
+    grid.innerHTML = filtered.map(m => {
+      const title = currentLang === "si" ? m.si : currentLang === "ta" ? m.ta : m.en;
+      const sub = currentLang === "si" ? m.subSi : m.subEn;
+      return `
+        <div class="service-tile" onclick="openModuleSheet('${m.id}')">
+          <span class="tile-icon">${m.icon}</span>
+          <div class="tile-name">${title}</div>
+          <div class="tile-sub">${sub}</div>
+        </div>
+      `;
+    }).join("");
+
+    fullList.innerHTML = modules.map(m => {
+      const title = currentLang === "si" ? m.si : currentLang === "ta" ? m.ta : m.en;
+      return `
+        <div class="card" style="cursor:pointer;" onclick="openModuleSheet('${m.id}')">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <strong>${m.icon} ${title} (${m.en})</strong>
+            <span class="pill">Open</span>
+          </div>
+          <p class="muted" style="margin-top:6px;">${m.detail}</p>
+        </div>
+      `;
+    }).join("");
+  }
+
+  function applyLanguage(lang) {
+    currentLang = lang;
+    const t = i18n[lang];
+    document.querySelectorAll(".lang-btn").forEach(b => b.classList.toggle("active", b.dataset.lang === lang));
+    document.getElementById("tagline").textContent = t.tagline;
+    document.getElementById("heroHello").textContent = t.hello;
+    document.getElementById("heroGreet").textContent = t.greet;
+    document.getElementById("heroDesc").textContent = t.desc;
+    document.getElementById("searchInput").placeholder = t.search;
+    document.getElementById("premTitle").textContent = t.premTitle;
+    document.getElementById("premSub").textContent = t.premSub;
+    document.getElementById("srvTabTitle").textContent = t.srvTabTitle;
+    document.getElementById("srvTabDesc").textContent = t.srvTabDesc;
+    document.getElementById("activeLangPill").textContent = "Lang: " + lang.toUpperCase();
+
+    document.querySelectorAll("[data-i18n]").forEach(el => {
+      const key = el.getAttribute("data-i18n");
+      if (t[key]) el.textContent = t[key];
+    });
+    renderGrid();
+  }
+
+  function switchTab(tab) {
+    document.querySelectorAll(".view-panel").forEach(v => v.classList.remove("active"));
+    const target = document.getElementById("view-" + tab);
+    if (target) target.classList.add("active");
+
+    document.querySelectorAll(".nav-item").forEach(btn => {
+      btn.classList.toggle("active", btn.dataset.tab === tab);
+    });
+  }
+
+  const overlay = document.getElementById("sheetOverlay");
+  const sheetContent = document.getElementById("sheetContent");
+
+  function openSheet(html) {
+    sheetContent.innerHTML = html;
+    overlay.classList.add("open");
+  }
+
+  function closeSheet() {
+    overlay.classList.remove("open");
+  }
+
+  overlay.addEventListener("click", (e) => {
+    if (e.target === overlay) closeSheet();
+  });
+
+  window.openModuleSheet = function(id) {
+    const m = modules.find(x => x.id === id);
+    if (!m) return;
+    openSheet(`
+      <div class="sheet-top">
+        <h3>${m.icon} ${m.en} / ${m.si}</h3>
+        <button class="close-btn" onclick="closeSheet()">Close</button>
+      </div>
+      <p class="muted">${m.detail}</p>
+      <div class="pill-row">
+        <span class="pill">Sri Lanka First 🇱🇰</span>
+        <span class="pill">SIN / TAM / ENG</span>
+        <span class="pill">Fast Module</span>
+      </div>
+      <button class="action-btn" onclick="showToast('${m.en} module launched!'); closeSheet();">Launch ${m.en}</button>
+    `);
+  };
+
+  function openVisionSheet() {
+    openSheet(`
+      <div class="sheet-top">
+        <h3>NEXORA Vision & Roadmap 🇱🇰</h3>
+        <button class="close-btn" onclick="closeSheet()">Close</button>
+      </div>
+      <p class="muted" style="margin-bottom:10px;">
+        මගේ අරමුණ App එකක් විතරක් හදන එක නෙවෙයි. ශ්‍රී ලංකාවේ මිනිස්සුන්ට දිනපතා විවෘත කරන්න හිතෙන, විශ්වාසදායක, වේගවත්, ජාත්‍යන්තර මට්ටමේ Super App එකක් හදන එකයි.
+      </p>
+      <div class="card" style="background:#171722;">
+        <strong>Plan & Milestones</strong>
+        <p class="muted" style="margin-top:6px;">
+          1. Android App first<br>
+          2. Clean Premium UI<br>
+          3. Sinhala, Tamil & English support<br>
+          4. Fast & secure architecture<br>
+          5. iPhone version later
+        </p>
+      </div>
+      <button class="action-btn" onclick="closeSheet()">Got It</button>
+    `);
+  }
+
+  document.querySelectorAll(".lang-btn").forEach(btn => {
+    btn.addEventListener("click", () => applyLanguage(btn.dataset.lang));
+  });
+
+  document.querySelectorAll(".nav-item").forEach(btn => {
+    btn.addEventListener("click", () => switchTab(btn.dataset.tab));
+  });
+
+  document.getElementById("centerNBtn").addEventListener("click", openVisionSheet);
+  document.getElementById("openVisionBtn").addEventListener("click", openVisionSheet);
+  document.getElementById("openVisionFromProfile").addEventListener("click", openVisionSheet);
+
+  document.getElementById("searchInput").addEventListener("input", (e) => {
+    filterQuery = e.target.value;
+    switchTab("home");
+    renderGrid();
+  });
+
+  document.getElementById("voiceBtn").addEventListener("click", () => {
+    openModuleSheet("ai");
+  });
+
+  document.getElementById("notifBtn").addEventListener("click", () => {
+    switchTab("messages");
+    showToast("3 NEXORA notifications");
+  });
+
+  document.getElementById("premiumCard").addEventListener("click", () => {
+    openSheet(`
+      <div class="sheet-top">
+        <h3>👑 NEXORA Premium Experience</h3>
+        <button class="close-btn" onclick="closeSheet()">Close</button>
+      </div>
+      <p class="muted">Ultra Fast performance, Priority Support, Multi-language AI Assistant, and unified Sri Lanka services in one place.</p>
+      <button class="action-btn" onclick="showToast('Premium preview active!'); closeSheet();">Explore Benefits</button>
+    `);
+  });
+
+  renderGrid();
+</script>
+</body>
+</html>
